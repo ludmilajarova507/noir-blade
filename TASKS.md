@@ -10,11 +10,11 @@
 - [x] **1.5** Проверить `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, выполнить HTTP smoke-тест всех маршрутов, сделать git-коммит и отправить репозиторий в GitHub.
 
 ## Шаг 2. База данных Neon (PostgreSQL) + Prisma ORM + защита `btree_gist`
-- [ ] **2.1** Установить `prisma` и `@prisma/client`, описать полную схему `prisma/schema.prisma` (все модели и enum из `SPEC.md`).
-- [ ] **2.2** Настроить Neon PostgreSQL и переменные `DATABASE_URL`/`DIRECT_URL` (с пошаговой инструкцией для пользователя).
-- [ ] **2.3** Создать SQL-миграцию с `CREATE EXTENSION IF NOT EXISTS btree_gist` и `EXCLUDE USING gist` ограничением `booking_no_overlap_per_barber`.
-- [ ] **2.4** Написать `prisma/seed.ts`: админ (`ADMIN`), 4 барбера (`BARBER`) с графиками и исключениями, 10 услуг, портфолио, отзывы и тестовые записи.
-- [ ] **2.5** Применить миграцию и seed, проверить `lint`, `typecheck`, `build`.
+- [x] **2.1** Установить `prisma` и `@prisma/client`, описать полную схему `prisma/schema.prisma` (все модели и enum из `SPEC.md`).
+- [x] **2.2** Настроить Neon PostgreSQL и переменные `DATABASE_URL`/`DIRECT_URL` (с пошаговой инструкцией для пользователя).
+- [x] **2.3** Создать SQL-миграцию с `CREATE EXTENSION IF NOT EXISTS btree_gist` и `EXCLUDE USING gist` ограничением `booking_no_overlap_per_barber`.
+- [x] **2.4** Написать `prisma/seed.ts`: админ (`ADMIN`), 4 барбера (`BARBER`) с графиками и исключениями, 10 услуг, портфолио, отзывы и тестовые записи.
+- [x] **2.5** Применить миграцию и seed, проверить `lint`, `typecheck`, `build`.
 
 ## Шаг 3. Движок расчёта слотов, единый Booking API и авторизация RBAC
 - [ ] **3.1** Реализовать чистый модуль расчёта доступных слотов с учётом длительности услуги, регулярного графика, обеда, всех 5 типов исключений и занятых записей.

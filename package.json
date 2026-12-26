@@ -7,12 +7,18 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/manrope": "^5.3.0",
+    "@prisma/client": "^6.16.2",
+    "bcryptjs": "^3.0.2",
     "clsx": "^2.1.1",
     "gsap": "^3.13.0",
     "lucide-react": "^1.74.0",
@@ -20,19 +26,23 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.0",
     "three": "^0.174.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.174.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "prisma": "^6.16.2",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }
