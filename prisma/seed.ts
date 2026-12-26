@@ -24,6 +24,10 @@ const BARBER_EMAILS: Record<string, string> = {
   "marat-karimov": "marat@noirblade.uz",
   "ilya-sokolov": "ilya@noirblade.uz",
   "timur-orlov": "timur@noirblade.uz",
+  "rustam-azimov": "rustam@noirblade.uz",
+  "davron-rahimov": "davron@noirblade.uz",
+  "sanzhar-kasymov": "sanzhar@noirblade.uz",
+  "aziz-nazarov": "aziz@noirblade.uz",
 };
 
 function hhmm(hour: number): string {
@@ -554,7 +558,7 @@ async function main() {
 
   console.log("Seed завершён успешно:");
   console.log("  Админ: admin@noirblade.uz / Admin123!");
-  console.log("  Барберы: artem@, marat@, ilya@, timur@noirblade.uz / Barber123!");
+  console.log("  Барберы (8): artem@, marat@, ilya@, timur@, rustam@, davron@, sanzhar@, aziz@noirblade.uz / Barber123!");
   console.log(`  Услуг: ${SERVICES.length}, Барберов: ${BARBERS.length}, Отзывов: ${REVIEWS.length}`);
 }
 
