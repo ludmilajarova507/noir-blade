@@ -1,0 +1,119 @@
+@import "@fontsource/cormorant-garamond/300.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
+@import "@fontsource/manrope/300.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050505;
+  --color-espresso: #0b0a09;
+  --color-stone-band: #eae4db;
+  --color-parchment: #ede6d6;
+  --color-ash: #8e867b;
+  --color-brass: #c9a46b;
+  --color-crimson: #b83227;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #050505;
+  color: #ede6d6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #050505;
+  color: #ede6d6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle archival film grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(237, 230, 214, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Horizon-inspired L-shaped corner reticle brackets */
+.reticle-frame {
+  position: relative;
+}
+
+.reticle-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: rgba(201, 164, 107, 0.72);
+  z-index: 15;
+}
+
+.reticle-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(201, 164, 107, 0.85);
+  border-left: 1px solid rgba(201, 164, 107, 0.85);
+}
+
+.reticle-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid rgba(201, 164, 107, 0.85);
+  border-right: 1px solid rgba(201, 164, 107, 0.85);
+}
+
+.reticle-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid rgba(201, 164, 107, 0.85);
+  border-left: 1px solid rgba(201, 164, 107, 0.85);
+}
+
+.reticle-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid rgba(201, 164, 107, 0.85);
+  border-right: 1px solid rgba(201, 164, 107, 0.85);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-\[marquee_38s_linear_infinite\] {
+    animation: none;
+  }
+}
