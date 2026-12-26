@@ -4,7 +4,7 @@ import { SHOP_INFO } from "@/lib/mock-data";
 
 export const metadata: Metadata = {
   title: "Контакты — NOIR & BLADE",
-  description: "Адрес на Малой Бронной, часы работы, телефон, маршрут и Telegram-бот NOIR & BLADE.",
+  description: "Адрес в Ташкенте (ул. Тараса Шевченко, 24), часы работы, телефон +998, маршрут и Telegram-бот NOIR & BLADE.",
 };
 
 export default function ContactsPage() {

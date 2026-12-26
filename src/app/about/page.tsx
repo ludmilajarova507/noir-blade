@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "О нас — NOIR & BLADE",
-  description: "История, философия, инструмент и пространство барбершопа NOIR & BLADE на Малой Бронной.",
+  description: "История, философия, инструмент и пространство барбершопа NOIR & BLADE в Ташкенте, ул. Тараса Шевченко, 24.",
 };
 
 const PRINCIPLES = [
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <span className="italic text-[#C9A46B]">тишина</span> и точность.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[#EDE6D6]/75">
-            NOIR &amp; BLADE появился в 2019 году на Малой Бронной как альтернатива
+            NOIR &amp; BLADE появился в 2019 году в Ташкенте, на улице Тараса Шевченко, как альтернатива
             шумным сетевым барбершопам. Мы объединили эстетику классического
             портновского ателье, живую работу мастеров и современный цифровой сервис.
           </p>

@@ -6,7 +6,7 @@ import {
   addDaysISO,
   dateISOToUtcDateOnly,
   getDayOfWeekFromISO,
-  getMoscowDayRangeUtc,
+  getShopDayRangeUtc,
   getShopTodayISO,
   utcDateOnlyToISO,
 } from "./time";
@@ -22,8 +22,8 @@ export async function getBarberMultiDayAvailability(
   const baseDateISO = startDateISO || getShopTodayISO(now);
   const endDateISO = addDaysISO(baseDateISO, daysCount - 1);
 
-  const rangeStartUtc = getMoscowDayRangeUtc(baseDateISO).startUtc;
-  const rangeEndUtc = getMoscowDayRangeUtc(endDateISO).endUtc;
+  const rangeStartUtc = getShopDayRangeUtc(baseDateISO).startUtc;
+  const rangeEndUtc = getShopDayRangeUtc(endDateISO).endUtc;
   const startDateOnly = dateISOToUtcDateOnly(baseDateISO);
   const endDateOnly = dateISOToUtcDateOnly(endDateISO);
 
@@ -63,7 +63,7 @@ export async function getBarberMultiDayAvailability(
       return dateISO >= start && dateISO <= end;
     });
 
-    const dayRange = getMoscowDayRangeUtc(dateISO);
+    const dayRange = getShopDayRangeUtc(dateISO);
     const dayBookings = activeBookings.filter(
       (b) => b.startsAt < dayRange.endUtc && b.endsAt > dayRange.startUtc,
     );

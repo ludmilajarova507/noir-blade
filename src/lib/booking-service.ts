@@ -4,7 +4,7 @@ import { BookingSource, BookingStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "./prisma";
 import { getBarberDayAvailability } from "./slots-db";
-import { moscowDateTimeToUtc, normalizePhone } from "./time";
+import { shopDateTimeToUtc, normalizePhone } from "./time";
 import type { SlotOption } from "./types";
 
 export class BookingValidationError extends Error {
@@ -99,7 +99,7 @@ export async function createBooking(
   const input = parsed.data;
   const phone = normalizePhone(input.clientPhone);
   if (!phone) {
-    throw new BookingValidationError("Введите корректный номер телефона (+7 XXX XXX-XX-XX).");
+    throw new BookingValidationError("Введите корректный номер телефона (+998 XX XXX-XX-XX).");
   }
 
   const [barber, service] = await Promise.all([
@@ -135,7 +135,7 @@ export async function createBooking(
 
   const priceRub = override?.priceOverrideRub ?? service.priceRub;
   const durationMinutes = override?.durationOverrideMinutes ?? service.durationMinutes;
-  const startsAt = moscowDateTimeToUtc(input.dateISO, input.time);
+  const startsAt = shopDateTimeToUtc(input.dateISO, input.time);
   const endsAt = new Date(startsAt.getTime() + durationMinutes * 60_000);
 
   if (!input.skipAvailabilityCheck) {
@@ -248,7 +248,7 @@ export async function rescheduleBooking(
   }
 
   const targetBarberId = params.barberId || existing.barberId;
-  const startsAt = moscowDateTimeToUtc(params.dateISO, params.time);
+  const startsAt = shopDateTimeToUtc(params.dateISO, params.time);
   const endsAt = new Date(startsAt.getTime() + existing.durationMinutes * 60_000);
 
   const day = await getBarberDayAvailability(

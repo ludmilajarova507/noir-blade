@@ -2,7 +2,7 @@ import {
   formatDayMeta,
   getShopTodayISO,
   minutesToTime,
-  moscowDateTimeToUtc,
+  shopDateTimeToUtc,
   timeToMinutes,
 } from "./time";
 import type { DayAvailability, SlotOption } from "./types";
@@ -134,7 +134,7 @@ export function computeSlotsForDay({
     if (overlapsBreak) continue;
 
     const time = minutesToTime(m);
-    const slotStartUtc = moscowDateTimeToUtc(dateISO, time);
+    const slotStartUtc = shopDateTimeToUtc(dateISO, time);
     const slotEndUtc = new Date(slotStartUtc.getTime() + durationMinutes * 60_000);
 
     const isPast = slotStartUtc.getTime() < earliestAllowedMs;

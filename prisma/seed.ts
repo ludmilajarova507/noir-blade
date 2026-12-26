@@ -20,22 +20,22 @@ const CATEGORY_MAP: Record<string, ServiceCategory> = {
 };
 
 const BARBER_EMAILS: Record<string, string> = {
-  "artem-volkov": "artem@noirblade.ru",
-  "marat-karimov": "marat@noirblade.ru",
-  "ilya-sokolov": "ilya@noirblade.ru",
-  "timur-orlov": "timur@noirblade.ru",
+  "artem-volkov": "artem@noirblade.uz",
+  "marat-karimov": "marat@noirblade.uz",
+  "ilya-sokolov": "ilya@noirblade.uz",
+  "timur-orlov": "timur@noirblade.uz",
 };
 
 function hhmm(hour: number): string {
   return `${String(hour).padStart(2, "0")}:00`;
 }
 
-function moscowDate(daysOffset: number, hour: number, minute = 0): Date {
+function shopDate(daysOffset: number, hour: number, minute = 0): Date {
   const base = new Date();
   const y = base.getUTCFullYear();
   const m = base.getUTCMonth();
   const d = base.getUTCDate() + daysOffset;
-  const iso = `${new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10)}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+03:00`;
+  const iso = `${new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10)}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+05:00`;
   return new Date(iso);
 }
 
@@ -54,10 +54,10 @@ async function main() {
 
   // 1. Администратор
   await prisma.user.upsert({
-    where: { email: "admin@noirblade.ru" },
+    where: { email: "admin@noirblade.uz" },
     update: { name: "Администратор NOIR & BLADE", role: Role.ADMIN },
     create: {
-      email: "admin@noirblade.ru",
+      email: "admin@noirblade.uz",
       passwordHash: adminPasswordHash,
       role: Role.ADMIN,
       name: "Администратор NOIR & BLADE",
@@ -290,14 +290,14 @@ async function main() {
     });
   }
 
-  // 5. Клиенты
+  // 5. Клиенты (Ташкент, +998)
   const seedClients = [
-    { name: "Денис Ковалёв", phone: "+79991001001", telegramUsername: "denis_kovalev" },
-    { name: "Андрей Лебедев", phone: "+79991001002", telegramUsername: "alebedev" },
-    { name: "Руслан Ахметов", phone: "+79991001003", telegramUsername: null },
-    { name: "Егор Никитин", phone: "+79991001004", telegramUsername: "egor_n" },
-    { name: "Максим Фролов", phone: "+79991001005", telegramUsername: null },
-    { name: "Виктор Савин", phone: "+79991001006", telegramUsername: "vsavin" },
+    { name: "Денис Ковалёв", phone: "+998901001001", telegramUsername: "denis_kovalev" },
+    { name: "Андрей Лебедев", phone: "+998901001002", telegramUsername: "alebedev" },
+    { name: "Руслан Ахметов", phone: "+998901001003", telegramUsername: null },
+    { name: "Егор Никитин", phone: "+998901001004", telegramUsername: "egor_n" },
+    { name: "Максим Фролов", phone: "+998901001005", telegramUsername: null },
+    { name: "Виктор Савин", phone: "+998901001006", telegramUsername: "vsavin" },
   ];
 
   const clientIds: string[] = [];
@@ -346,16 +346,16 @@ async function main() {
     });
   }
 
-  // 7. Тестовые записи (прошлые для аналитики + будущие непересекающиеся слоты)
+  // 7. Тестовые записи (цены в сумах UZS, время Ташкент +05:00)
   const bookingsData = [
     {
       token: "seed_bk_01",
       clientId: clientIds[0],
       barberId: artemId,
       serviceSlug: "muzhskaya-strizhka",
-      startsAt: moscowDate(-14, 12),
+      startsAt: shopDate(-14, 12),
       durationMinutes: 60,
-      priceRub: 3900,
+      priceRub: 320000,
       status: BookingStatus.COMPLETED,
       source: BookingSource.WEB,
     },
@@ -364,9 +364,9 @@ async function main() {
       clientId: clientIds[0],
       barberId: artemId,
       serviceSlug: "kompleks-noir-signature",
-      startsAt: moscowDate(-2, 16),
+      startsAt: shopDate(-2, 16),
       durationMinutes: 90,
-      priceRub: 6200,
+      priceRub: 480000,
       status: BookingStatus.COMPLETED,
       source: BookingSource.MINI_APP,
     },
@@ -375,9 +375,9 @@ async function main() {
       clientId: clientIds[1],
       barberId: ilyaId,
       serviceSlug: "korolevskoe-brite",
-      startsAt: moscowDate(-10, 15),
+      startsAt: shopDate(-10, 15),
       durationMinutes: 60,
-      priceRub: 3400,
+      priceRub: 240000,
       status: BookingStatus.COMPLETED,
       source: BookingSource.WEB,
     },
@@ -386,9 +386,9 @@ async function main() {
       clientId: clientIds[1],
       barberId: ilyaId,
       serviceSlug: "arhitektura-borody",
-      startsAt: moscowDate(-3, 18),
+      startsAt: shopDate(-3, 18),
       durationMinutes: 45,
-      priceRub: 2600,
+      priceRub: 200000,
       status: BookingStatus.COMPLETED,
       source: BookingSource.ADMIN,
     },
@@ -397,9 +397,9 @@ async function main() {
       clientId: clientIds[2],
       barberId: maratId,
       serviceSlug: "skin-fade",
-      startsAt: moscowDate(-6, 13),
+      startsAt: shopDate(-6, 13),
       durationMinutes: 45,
-      priceRub: 2900,
+      priceRub: 220000,
       status: BookingStatus.COMPLETED,
       source: BookingSource.MINI_APP,
     },
@@ -408,9 +408,9 @@ async function main() {
       clientId: clientIds[3],
       barberId: timurId,
       serviceSlug: "strizhka-dlinnyh-volos",
-      startsAt: moscowDate(-5, 11),
+      startsAt: shopDate(-5, 11),
       durationMinutes: 75,
-      priceRub: 3800,
+      priceRub: 290000,
       status: BookingStatus.COMPLETED,
       source: BookingSource.WEB,
     },
@@ -419,9 +419,9 @@ async function main() {
       clientId: clientIds[4],
       barberId: maratId,
       serviceSlug: "muzhskaya-strizhka",
-      startsAt: moscowDate(-4, 17),
+      startsAt: shopDate(-4, 17),
       durationMinutes: 60,
-      priceRub: 3200,
+      priceRub: 250000,
       status: BookingStatus.CANCELLED,
       source: BookingSource.WEB,
     },
@@ -430,9 +430,9 @@ async function main() {
       clientId: clientIds[5],
       barberId: timurId,
       serviceSlug: "okantovka-i-ukladka",
-      startsAt: moscowDate(-1, 15),
+      startsAt: shopDate(-1, 15),
       durationMinutes: 30,
-      priceRub: 1800,
+      priceRub: 120000,
       status: BookingStatus.NO_SHOW,
       source: BookingSource.WEB,
     },
@@ -441,9 +441,9 @@ async function main() {
       clientId: clientIds[2],
       barberId: artemId,
       serviceSlug: "muzhskaya-strizhka",
-      startsAt: moscowDate(1, 11),
+      startsAt: shopDate(1, 11),
       durationMinutes: 60,
-      priceRub: 3900,
+      priceRub: 320000,
       status: BookingStatus.CONFIRMED,
       source: BookingSource.WEB,
     },
@@ -452,9 +452,9 @@ async function main() {
       clientId: clientIds[4],
       barberId: maratId,
       serviceSlug: "skin-fade",
-      startsAt: moscowDate(1, 13),
+      startsAt: shopDate(1, 13),
       durationMinutes: 45,
-      priceRub: 2900,
+      priceRub: 220000,
       status: BookingStatus.CONFIRMED,
       source: BookingSource.MINI_APP,
     },
@@ -463,9 +463,9 @@ async function main() {
       clientId: clientIds[5],
       barberId: ilyaId,
       serviceSlug: "arhitektura-borody",
-      startsAt: moscowDate(2, 16),
+      startsAt: shopDate(2, 16),
       durationMinutes: 45,
-      priceRub: 2600,
+      priceRub: 200000,
       status: BookingStatus.CONFIRMED,
       source: BookingSource.WEB,
     },
@@ -474,9 +474,9 @@ async function main() {
       clientId: clientIds[3],
       barberId: timurId,
       serviceSlug: "uhod-za-kozhey-golovy",
-      startsAt: moscowDate(2, 12),
+      startsAt: shopDate(2, 12),
       durationMinutes: 45,
-      priceRub: 2500,
+      priceRub: 180000,
       status: BookingStatus.PENDING,
       source: BookingSource.ADMIN,
     },
@@ -489,6 +489,9 @@ async function main() {
     await prisma.booking.upsert({
       where: { token: bk.token },
       update: {
+        clientId: bk.clientId,
+        startsAt: bk.startsAt,
+        endsAt,
         priceRub: bk.priceRub,
         status: bk.status,
       },
@@ -506,6 +509,20 @@ async function main() {
       },
     });
   }
+
+  // Удаление устаревших seed-записей (.ru / +7) после перепривязки
+  await prisma.client.deleteMany({
+    where: {
+      phone: { startsWith: "+7999100100" },
+      bookings: { none: {} },
+    },
+  });
+  await prisma.user.deleteMany({
+    where: {
+      email: { endsWith: "@noirblade.ru" },
+      barber: { is: null },
+    },
+  });
 
   // 8. Отзывы
   for (const r of REVIEWS) {
@@ -536,8 +553,8 @@ async function main() {
   }
 
   console.log("Seed завершён успешно:");
-  console.log("  Админ: admin@noirblade.ru / Admin123!");
-  console.log("  Барберы: artem@, marat@, ilya@, timur@noirblade.ru / Barber123!");
+  console.log("  Админ: admin@noirblade.uz / Admin123!");
+  console.log("  Барберы: artem@, marat@, ilya@, timur@noirblade.uz / Barber123!");
   console.log(`  Услуг: ${SERVICES.length}, Барберов: ${BARBERS.length}, Отзывов: ${REVIEWS.length}`);
 }
 

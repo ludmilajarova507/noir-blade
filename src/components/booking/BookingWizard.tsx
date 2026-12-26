@@ -83,7 +83,7 @@ export function BookingWizard({ services, barbers }: BookingWizardProps) {
   const [selectedTime, setSelectedTime] = useState<string>(initialTime ?? "");
 
   const [clientName, setClientName] = useState("");
-  const [clientPhone, setClientPhone] = useState("+7 ");
+  const [clientPhone, setClientPhone] = useState("+998 ");
   const [comment, setComment] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -148,8 +148,8 @@ export function BookingWizard({ services, barbers }: BookingWizardProps) {
       setError("Укажите ваше имя (минимум 2 символа).");
       return;
     }
-    if (cleanedDigits.length < 11) {
-      setError("Введите корректный номер телефона (+7 XXX XXX-XX-XX).");
+    if (cleanedDigits.length < 12 && cleanedDigits.length !== 9) {
+      setError("Введите корректный номер телефона (+998 XX XXX-XX-XX).");
       return;
     }
     if (!activeDay || !selectedTime) {
@@ -215,7 +215,7 @@ export function BookingWizard({ services, barbers }: BookingWizardProps) {
     setCreatedBooking(null);
     setSelectedTime("");
     setClientName("");
-    setClientPhone("+7 ");
+    setClientPhone("+998 ");
     setComment("");
     setError(null);
     setSlotsError(null);
@@ -586,7 +586,7 @@ export function BookingWizard({ services, barbers }: BookingWizardProps) {
                       type="tel"
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
-                      placeholder="+7 999 000-00-00"
+                      placeholder="+998 90 123-45-67"
                       required
                       className="w-full border border-white/15 bg-black/55 px-4 py-3 font-mono text-sm text-[#EDE6D6] outline-none transition-colors focus:border-[#C9A46B]"
                     />

@@ -1,5 +1,5 @@
-export const SHOP_TIMEZONE = process.env.SHOP_TIMEZONE || "Europe/Moscow";
-const SHOP_UTC_OFFSET = "+03:00";
+export const SHOP_TIMEZONE = process.env.SHOP_TIMEZONE || "Asia/Tashkent";
+const SHOP_UTC_OFFSET = "+05:00";
 
 const WEEKDAYS_RU = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 const MONTHS_RU = [
@@ -58,15 +58,15 @@ export function minutesToTime(totalMinutes: number): string {
   return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
 }
 
-export function moscowDateTimeToUtc(dateISO: string, hhmm: string): Date {
+export function shopDateTimeToUtc(dateISO: string, hhmm: string): Date {
   return new Date(`${dateISO}T${hhmm}:00${SHOP_UTC_OFFSET}`);
 }
 
-export function getMoscowDayRangeUtc(dateISO: string): {
+export function getShopDayRangeUtc(dateISO: string): {
   startUtc: Date;
   endUtc: Date;
 } {
-  const startUtc = moscowDateTimeToUtc(dateISO, "00:00");
+  const startUtc = shopDateTimeToUtc(dateISO, "00:00");
   const endUtc = new Date(startUtc.getTime() + 24 * 60 * 60_000);
   return { startUtc, endUtc };
 }
@@ -107,14 +107,11 @@ export function formatShopDateLabel(date: Date): string {
 
 export function normalizePhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");
-  if (digits.length === 11 && digits.startsWith("8")) {
-    return `+7${digits.slice(1)}`;
-  }
-  if (digits.length === 11 && digits.startsWith("7")) {
+  if (digits.length === 12 && digits.startsWith("998")) {
     return `+${digits}`;
   }
-  if (digits.length === 10) {
-    return `+7${digits}`;
+  if (digits.length === 9) {
+    return `+998${digits}`;
   }
   if (digits.length >= 11) {
     return `+${digits}`;

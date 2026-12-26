@@ -10,19 +10,19 @@ import type {
 
 export const SHOP_INFO: ShopInfo = {
   brand: "NOIR & BLADE",
-  tagline: "Барбершоп-ателье на Малой Бронной",
-  address: "Москва, ул. Малая Бронная, 18",
-  metro: "Тверская / Пушкинская / Маяковская — 6 мин пешком",
-  city: "Москва",
+  tagline: "Барбершоп-ателье на Тараса Шевченко",
+  address: "Ташкент, ул. Тараса Шевченко, 24",
+  metro: "Минг Урик / Ойбек — 5 мин пешком",
+  city: "Ташкент",
   hours: "Ежедневно · 10:00 — 22:00",
-  phone: "+7 (495) 842-18-90",
-  phoneHref: "tel:+74958421890",
-  email: "atelier@noirblade.ru",
+  phone: "+998 (71) 200-18-90",
+  phoneHref: "tel:+998712001890",
+  email: "atelier@noirblade.uz",
   telegramUsername: process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "noir_blade_bot",
   telegramUrl: `https://t.me/${process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "noir_blade_bot"}`,
-  coordinates: "55.7615° N, 37.5968° E",
-  yandexMapsUrl: "https://yandex.ru/maps/?text=Москва,+Малая+Бронная,+18",
-  twoGisUrl: "https://2gis.ru/moscow/search/Малая%20Бронная%2018",
+  coordinates: "41.3046° N, 69.2797° E",
+  yandexMapsUrl: "https://yandex.uz/maps/?text=Ташкент,+улица+Тараса+Шевченко,+24",
+  twoGisUrl: "https://2gis.uz/tashkent/search/Тараса%20Шевченко%2024",
 };
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -44,7 +44,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Точная геометрия по форме головы и направлению роста волос. Ножницы, тонкая тушёвка, мытьё головы и укладка матовой пастой.",
     durationMinutes: 60,
-    priceRub: 3200,
+    priceRub: 250000,
     imageUrl: "/images/lookbook-3.jpg",
     included: [
       "Персональная консультация и подбор силуэта",
@@ -64,7 +64,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Бесшовный переход от нуля с шейвером, текстурированный верх и чистая графика височной зоны.",
     durationMinutes: 45,
-    priceRub: 2900,
+    priceRub: 220000,
     imageUrl: "/images/lookbook-1.jpg",
     included: [
       "Выстраивание линии перехода под форму черепа",
@@ -84,7 +84,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Моделирование формы с учётом линии скул и челюсти, распаривание полотенцем, подбривание опасной бритвой и питание маслом.",
     durationMinutes: 45,
-    priceRub: 2400,
+    priceRub: 180000,
     imageUrl: "/images/craft-razor.jpg",
     included: [
       "Коррекция объёма и симметрии бороды",
@@ -104,7 +104,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Медленный классический ритуал в три этапа: горячие льняные полотенца, плотная пена помазком из барсучьего ворса, сталь и ледяной компресс.",
     durationMinutes: 60,
-    priceRub: 3400,
+    priceRub: 240000,
     imageUrl: "/images/lookbook-2.jpg",
     included: [
       "Двойное распаривание с маслами сандала",
@@ -124,7 +124,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Полное обновление образа за один визит: авторская стрижка, архитектура бороды опасной бритвой, восковая коррекция и эспрессо-ритуал.",
     durationMinutes: 90,
-    priceRub: 5200,
+    priceRub: 390000,
     imageUrl: "/images/hero-atelier.jpg",
     included: [
       "Авторская стрижка любой сложности",
@@ -144,7 +144,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Глубокий детокс кожи головы с чёрной глиной, паровой компресс, точечный расслабляющий массаж и восстановление плотности волос.",
     durationMinutes: 45,
-    priceRub: 2600,
+    priceRub: 190000,
     imageUrl: "/images/atelier-space.jpg",
     included: [
       "Пилинг и детокс-маска с вулканическим углём",
@@ -164,7 +164,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Бережная работа с длиной выше и ниже плеч исключительно ножницами. Баланс массы, естественное движение и чистая линия шеи.",
     durationMinutes: 75,
-    priceRub: 3800,
+    priceRub: 290000,
     imageUrl: "/images/lookbook-3.jpg",
     included: [
       "Анализ густоты и естественной волны",
@@ -183,7 +183,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Мягкое тонирование волос или бороды без эффекта окрашивания: холодный натуральный подтон, плавно сходящий за 3 недели.",
     durationMinutes: 30,
-    priceRub: 1900,
+    priceRub: 150000,
     imageUrl: "/images/craft-razor.jpg",
     included: [
       "Подбор оттенка под природный пигмент",
@@ -202,7 +202,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Быстрое обновление контуров висков и шеи между основными стрижками плюс мытьё и укладка перед важной встречей.",
     durationMinutes: 30,
-    priceRub: 1800,
+    priceRub: 120000,
     imageUrl: "/images/lookbook-1.jpg",
     included: [
       "Чистый контур триммером и бритвой",
@@ -221,7 +221,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Два часа тишины: авторская стрижка, королевское бритьё или архитектура бороды, детокс кожи головы и чёрная маска для лица.",
     durationMinutes: 120,
-    priceRub: 6900,
+    priceRub: 550000,
     imageUrl: "/images/hero-atelier.jpg",
     included: [
       "Авторская стрижка и укладка",
@@ -293,11 +293,11 @@ export const BARBERS: BarberProfile[] = [
       },
     ],
     servicesPricing: [
-      { serviceSlug: "muzhskaya-strizhka", priceRub: 3900, durationMinutes: 60 },
-      { serviceSlug: "skin-fade", priceRub: 3500, durationMinutes: 45 },
-      { serviceSlug: "arhitektura-borody", priceRub: 2900, durationMinutes: 45 },
-      { serviceSlug: "kompleks-noir-signature", priceRub: 6200, durationMinutes: 90 },
-      { serviceSlug: "polnyy-ritual-dzhentlmena", priceRub: 7900, durationMinutes: 120 },
+      { serviceSlug: "muzhskaya-strizhka", priceRub: 320000, durationMinutes: 60 },
+      { serviceSlug: "skin-fade", priceRub: 280000, durationMinutes: 45 },
+      { serviceSlug: "arhitektura-borody", priceRub: 220000, durationMinutes: 45 },
+      { serviceSlug: "kompleks-noir-signature", priceRub: 480000, durationMinutes: 90 },
+      { serviceSlug: "polnyy-ritual-dzhentlmena", priceRub: 640000, durationMinutes: 120 },
     ],
   },
   {
@@ -346,11 +346,11 @@ export const BARBERS: BarberProfile[] = [
       },
     ],
     servicesPricing: [
-      { serviceSlug: "muzhskaya-strizhka", priceRub: 3200, durationMinutes: 60 },
-      { serviceSlug: "skin-fade", priceRub: 2900, durationMinutes: 45 },
-      { serviceSlug: "arhitektura-borody", priceRub: 2400, durationMinutes: 45 },
-      { serviceSlug: "kompleks-noir-signature", priceRub: 5200, durationMinutes: 90 },
-      { serviceSlug: "okantovka-i-ukladka", priceRub: 1800, durationMinutes: 30 },
+      { serviceSlug: "muzhskaya-strizhka", priceRub: 250000, durationMinutes: 60 },
+      { serviceSlug: "skin-fade", priceRub: 220000, durationMinutes: 45 },
+      { serviceSlug: "arhitektura-borody", priceRub: 180000, durationMinutes: 45 },
+      { serviceSlug: "kompleks-noir-signature", priceRub: 390000, durationMinutes: 90 },
+      { serviceSlug: "okantovka-i-ukladka", priceRub: 120000, durationMinutes: 30 },
     ],
   },
   {
@@ -405,12 +405,12 @@ export const BARBERS: BarberProfile[] = [
       },
     ],
     servicesPricing: [
-      { serviceSlug: "arhitektura-borody", priceRub: 2600, durationMinutes: 45 },
-      { serviceSlug: "korolevskoe-brite", priceRub: 3400, durationMinutes: 60 },
-      { serviceSlug: "kamuflyazh-sediny", priceRub: 1900, durationMinutes: 30 },
-      { serviceSlug: "uhod-za-kozhey-golovy", priceRub: 2600, durationMinutes: 45 },
-      { serviceSlug: "kompleks-noir-signature", priceRub: 5400, durationMinutes: 90 },
-      { serviceSlug: "polnyy-ritual-dzhentlmena", priceRub: 6900, durationMinutes: 120 },
+      { serviceSlug: "arhitektura-borody", priceRub: 200000, durationMinutes: 45 },
+      { serviceSlug: "korolevskoe-brite", priceRub: 240000, durationMinutes: 60 },
+      { serviceSlug: "kamuflyazh-sediny", priceRub: 150000, durationMinutes: 30 },
+      { serviceSlug: "uhod-za-kozhey-golovy", priceRub: 190000, durationMinutes: 45 },
+      { serviceSlug: "kompleks-noir-signature", priceRub: 420000, durationMinutes: 90 },
+      { serviceSlug: "polnyy-ritual-dzhentlmena", priceRub: 550000, durationMinutes: 120 },
     ],
   },
   {
@@ -459,11 +459,11 @@ export const BARBERS: BarberProfile[] = [
       },
     ],
     servicesPricing: [
-      { serviceSlug: "muzhskaya-strizhka", priceRub: 3000, durationMinutes: 60 },
-      { serviceSlug: "strizhka-dlinnyh-volos", priceRub: 3800, durationMinutes: 75 },
-      { serviceSlug: "uhod-za-kozhey-golovy", priceRub: 2500, durationMinutes: 45 },
-      { serviceSlug: "kompleks-noir-signature", priceRub: 5000, durationMinutes: 90 },
-      { serviceSlug: "okantovka-i-ukladka", priceRub: 1800, durationMinutes: 30 },
+      { serviceSlug: "muzhskaya-strizhka", priceRub: 230000, durationMinutes: 60 },
+      { serviceSlug: "strizhka-dlinnyh-volos", priceRub: 290000, durationMinutes: 75 },
+      { serviceSlug: "uhod-za-kozhey-golovy", priceRub: 180000, durationMinutes: 45 },
+      { serviceSlug: "kompleks-noir-signature", priceRub: 370000, durationMinutes: 90 },
+      { serviceSlug: "okantovka-i-ukladka", priceRub: 120000, durationMinutes: 30 },
     ],
   },
 ];

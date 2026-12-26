@@ -9,7 +9,7 @@ import {
   addDaysISO,
   getDayOfWeekFromISO,
   getShopTodayISO,
-  moscowDateTimeToUtc,
+  shopDateTimeToUtc,
 } from "../src/lib/time";
 
 async function runSlotEngineUnitTests() {
@@ -87,8 +87,8 @@ async function runSlotEngineUnitTests() {
     exceptions: [],
     activeBookings: [
       {
-        startsAt: moscowDateTimeToUtc(baseDate, "11:00"),
-        endsAt: moscowDateTimeToUtc(baseDate, "12:00"),
+        startsAt: shopDateTimeToUtc(baseDate, "11:00"),
+        endsAt: shopDateTimeToUtc(baseDate, "12:00"),
       },
     ],
     now,
@@ -121,11 +121,11 @@ async function runConcurrencyTest() {
   }
   const targetTime = "12:00";
   const testPhones = [
-    "+79990009901",
-    "+79990009902",
-    "+79990009903",
-    "+79990009904",
-    "+79990009905",
+    "+998900009901",
+    "+998900009902",
+    "+998900009903",
+    "+998900009904",
+    "+998900009905",
   ];
 
   const createdBookingIds: string[] = [];

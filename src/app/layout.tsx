@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "NOIR & BLADE — Премиальный барбершоп-ателье на Малой Бронной",
+  title: "NOIR & BLADE — Премиальный барбершоп-ателье в Ташкенте",
   description:
     "Авторские мужские стрижки, архитектура бороды, королевское бритьё и онлайн-запись без ожидания на сайте и в Telegram Mini App.",
 };

@@ -133,7 +133,7 @@ export function CraftManifestoSection() {
             />
             <div className="flex items-center justify-between px-4 py-3 font-mono text-[10px] tracking-[0.18em] uppercase text-[#11100E]/70">
               <span>02 · Лаунж и эспрессо</span>
-              <span>Малая Бронная</span>
+              <span>Тараса Шевченко</span>
             </div>
           </div>
 

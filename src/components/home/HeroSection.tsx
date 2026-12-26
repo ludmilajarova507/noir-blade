@@ -70,7 +70,7 @@ export function HeroSection({ services, barbers }: HeroSectionProps) {
 
       {/* 4-corner monospace telemetry (WebGPU HTML Text Renderer reference) */}
       <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 font-mono text-[10px] tracking-[0.2em] uppercase text-[#EDE6D6]/55 sm:px-8 lg:px-12">
-        <span>EST. 2019 // MOSCOW</span>
+        <span>EST. 2019 // TASHKENT</span>
         <span className="hidden sm:inline">CHAIRS 01—04</span>
         <span>{SHOP_INFO.coordinates}</span>
       </div>
@@ -84,7 +84,7 @@ export function HeroSection({ services, barbers }: HeroSectionProps) {
           className="mb-6 inline-flex items-center gap-2.5 border border-[#C9A46B]/30 bg-black/45 px-4 py-1.5 font-mono text-[10px] tracking-[0.24em] uppercase text-[#C9A46B] backdrop-blur-md"
         >
           <Sparkles className="h-3 w-3" />
-          Малая Бронная, 18 · Мужское ателье
+          ул. Тараса Шевченко, 24 · Ташкент
         </motion.div>
 
         <motion.h1

@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatPrice(amount: number): string {
-  return `${new Intl.NumberFormat("ru-RU").format(amount)} ₽`;
+  return `${new Intl.NumberFormat("ru-RU").format(amount)} сум`;
 }
 
 export function formatDuration(minutes: number): string {

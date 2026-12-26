@@ -13,10 +13,10 @@ export function LocationSection() {
                 ■ IV — АТЕЛЬЕ И КОНТАКТЫ
               </p>
               <h2 className="font-serif text-[clamp(2.3rem,4.4vw,4.1rem)] font-light leading-[0.98]">
-                Ждём на <span className="italic text-[#C9A46B]">Малой Бронной</span>.
+                Ждём на <span className="italic text-[#C9A46B]">Тараса Шевченко</span>.
               </h2>
               <p className="max-w-md text-sm leading-relaxed text-[#EDE6D6]/70">
-                Камерное пространство в пяти минутах от Патриарших прудов.
+                Камерное пространство в Мирабадском районе Ташкента.
                 Гостевой эспрессо, тихая акустика и строгое соблюдение времени.
               </p>
             </div>
@@ -104,7 +104,7 @@ export function LocationSection() {
                   {SHOP_INFO.coordinates}
                 </span>
                 <span className="border border-[#C9A46B]/30 bg-black/60 px-3 py-1 text-[#C9A46B] backdrop-blur-md">
-                  Патриаршие пруды
+                  Мирабад · Центр
                 </span>
               </div>
 

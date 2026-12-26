@@ -67,7 +67,7 @@ export function LoginForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
-            placeholder="admin@noirblade.ru"
+            placeholder="admin@noirblade.uz"
             className="w-full border border-white/15 bg-black/55 px-4 py-3 text-sm text-[#EDE6D6] outline-none transition-colors focus:border-[#C9A46B]"
           />
         </label>
@@ -118,24 +118,24 @@ export function LoginForm() {
           <button
             type="button"
             onClick={() => {
-              setEmail("admin@noirblade.ru");
+              setEmail("admin@noirblade.uz");
               setPassword("Admin123!");
             }}
             className="border border-white/12 px-3 py-2 text-left font-mono text-[10px] text-[#EDE6D6]/85 transition-colors hover:border-[#C9A46B]"
           >
             ADMIN
-            <span className="block text-[9px] text-[#8E867B]">admin@noirblade.ru</span>
+            <span className="block text-[9px] text-[#8E867B]">admin@noirblade.uz</span>
           </button>
           <button
             type="button"
             onClick={() => {
-              setEmail("artem@noirblade.ru");
+              setEmail("artem@noirblade.uz");
               setPassword("Barber123!");
             }}
             className="border border-white/12 px-3 py-2 text-left font-mono text-[10px] text-[#EDE6D6]/85 transition-colors hover:border-[#C9A46B]"
           >
             BARBER
-            <span className="block text-[9px] text-[#8E867B]">artem@noirblade.ru</span>
+            <span className="block text-[9px] text-[#8E867B]">artem@noirblade.uz</span>
           </button>
         </div>
       </div>

@@ -88,7 +88,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-start justify-between gap-4 pt-8 font-mono text-[10px] tracking-[0.18em] uppercase text-[#8E867B] sm:flex-row sm:items-center">
           <span>© 2026 NOIR &amp; BLADE. Все права защищены.</span>
-          <span>EST. 2019 · MOSCOW · CHAIRS 01—04</span>
+          <span>EST. 2019 · TASHKENT · CHAIRS 01—04</span>
         </div>
       </div>
 
