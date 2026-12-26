@@ -3,50 +3,48 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Clock, Star } from "lucide-react";
 import { PortfolioLightbox } from "@/components/barbers/PortfolioLightbox";
-import {
-  BARBERS,
-  REVIEWS,
-  SERVICES,
-  getBarberBySlug,
-  getMockScheduleForBarber,
-} from "@/lib/mock-data";
+import { getPublicBarberDetail, getPublicServices } from "@/lib/public-queries";
 import { formatDuration, formatPrice } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return BARBERS.map((barber) => ({ slug: barber.slug }));
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const barber = getBarberBySlug(slug);
-  if (!barber) return { title: "Мастер не найден — NOIR & BLADE" };
+  const detail = await getPublicBarberDetail(slug);
+  if (!detail) return { title: "Мастер не найден — NOIR & BLADE" };
   return {
-    title: `${barber.name} — ${barber.grade} | NOIR & BLADE`,
-    description: barber.shortBio,
+    title: `${detail.barber.name} — ${detail.barber.grade} | NOIR & BLADE`,
+    description: detail.barber.shortBio,
   };
 }
 
 export default async function BarberDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const barber = getBarberBySlug(slug);
-  if (!barber) notFound();
+  const [detail, allServices] = await Promise.all([
+    getPublicBarberDetail(slug),
+    getPublicServices(),
+  ]);
+  if (!detail) notFound();
+
+  const { barber, reviews: barberReviews, upcomingDays } = detail;
 
   const barberServices = barber.servicesPricing
     .map((pricing) => {
-      const base = SERVICES.find((s) => s.slug === pricing.serviceSlug);
+      const base = allServices.find((s) => s.slug === pricing.serviceSlug);
       if (!base) return null;
-      return { ...base, priceRub: pricing.priceRub, durationMinutes: pricing.durationMinutes };
+      return {
+        ...base,
+        priceRub: pricing.priceRub,
+        durationMinutes: pricing.durationMinutes,
+      };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
-  const barberReviews = REVIEWS.filter((r) => r.barberSlug === barber.slug);
-  const upcomingDays = getMockScheduleForBarber(barber.slug, 60, 4).filter(
-    (d) => !d.isDayOff,
-  );
+  const workingDays = upcomingDays.filter((d) => !d.isDayOff);
 
   return (
     <div className="min-h-screen bg-[#050505] pb-28 pt-28 text-[#EDE6D6] sm:pt-32">
@@ -58,7 +56,6 @@ export default async function BarberDetailPage({ params }: PageProps) {
           <ArrowLeft className="h-3.5 w-3.5" /> Все мастера
         </Link>
 
-        {/* Hero мастера */}
         <section className="grid gap-10 border-b border-white/10 pb-16 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <div className="reticle-frame relative overflow-hidden border border-white/12 bg-[#0B0A09]">
@@ -124,7 +121,6 @@ export default async function BarberDetailPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Портфолио со слайдером и Lightbox */}
         <section className="border-b border-white/10 py-20">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
@@ -143,11 +139,10 @@ export default async function BarberDetailPage({ params }: PageProps) {
           <PortfolioLightbox items={barber.portfolio} barberName={barber.name} />
         </section>
 
-        {/* Ближайшие свободные слоты */}
         <section className="border-b border-white/10 py-20">
           <div className="mb-10 space-y-2">
             <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#C9A46B]">
-              ■ СВОБОДНЫЕ ОКНА
+              ■ ЖИВОЕ РАСПИСАНИЕ
             </p>
             <h2 className="font-serif text-4xl font-light sm:text-5xl">
               Ближайшие слоты у{" "}
@@ -156,7 +151,7 @@ export default async function BarberDetailPage({ params }: PageProps) {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {upcomingDays.slice(0, 3).map((day) => {
+            {workingDays.slice(0, 3).map((day) => {
               const free = day.slots.filter((s) => s.available).slice(0, 8);
               return (
                 <div
@@ -172,15 +167,21 @@ export default async function BarberDetailPage({ params }: PageProps) {
                     </span>
                   </div>
                   <div className="grid grid-cols-4 gap-2">
-                    {free.map((slot) => (
-                      <Link
-                        key={slot.time}
-                        href={`/booking?barber=${barber.slug}&date=${day.dateISO}&time=${slot.time}`}
-                        className="border border-white/12 bg-black/40 py-2 text-center font-mono text-xs text-[#EDE6D6] transition-colors hover:border-[#C9A46B] hover:bg-[#C9A46B] hover:text-[#050505]"
-                      >
-                        {slot.time}
-                      </Link>
-                    ))}
+                    {free.length > 0 ? (
+                      free.map((slot) => (
+                        <Link
+                          key={slot.time}
+                          href={`/booking?barber=${barber.slug}&date=${day.dateISO}&time=${slot.time}`}
+                          className="border border-white/12 bg-black/40 py-2 text-center font-mono text-xs text-[#EDE6D6] transition-colors hover:border-[#C9A46B] hover:bg-[#C9A46B] hover:text-[#050505]"
+                        >
+                          {slot.time}
+                        </Link>
+                      ))
+                    ) : (
+                      <p className="col-span-4 py-3 text-center text-xs text-[#8E867B]">
+                        Свободных окон нет
+                      </p>
+                    )}
                   </div>
                 </div>
               );
@@ -188,7 +189,6 @@ export default async function BarberDetailPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Услуги и цены мастера */}
         <section className="border-b border-white/10 py-20">
           <div className="mb-10 space-y-2">
             <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#C9A46B]">
@@ -230,7 +230,6 @@ export default async function BarberDetailPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Отзывы именно об этом мастере */}
         <section className="pt-20">
           <div className="mb-10 space-y-2">
             <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#C9A46B]">

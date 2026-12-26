@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, Star } from "lucide-react";
 import { motion } from "motion/react";
-import { BARBERS, getNearestSlotLabel } from "@/lib/mock-data";
+import type { BarberProfile } from "@/lib/types";
 
-export function BarbersShowcaseSection() {
+interface BarbersShowcaseSectionProps {
+  barbers: Array<BarberProfile & { nearestSlot: string }>;
+}
+
+export function BarbersShowcaseSection({ barbers }: BarbersShowcaseSectionProps) {
   return (
     <section
       id="barbers"
@@ -33,8 +37,8 @@ export function BarbersShowcaseSection() {
 
         {/* .solutions Swiss 4-column hairline grid */}
         <div className="grid border-l border-white/10 sm:grid-cols-2 lg:grid-cols-4">
-          {BARBERS.map((barber, idx) => {
-            const nearest = getNearestSlotLabel(barber.slug);
+          {barbers.map((barber, idx) => {
+            const nearest = barber.nearestSlot;
             return (
               <motion.article
                 key={barber.id}

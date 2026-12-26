@@ -4,17 +4,22 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, Clock } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { BARBERS, SERVICE_CATEGORIES, SERVICES } from "@/lib/mock-data";
+import { SERVICE_CATEGORIES } from "@/lib/mock-data";
 import { cn, formatDuration, formatPrice } from "@/lib/utils";
-import type { ServiceCategorySlug } from "@/lib/types";
+import type { BarberProfile, ServiceCategorySlug, ServiceItem } from "@/lib/types";
 
-export function ServicesCatalog() {
+interface ServicesCatalogProps {
+  services: ServiceItem[];
+  barbers: BarberProfile[];
+}
+
+export function ServicesCatalog({ services, barbers }: ServicesCatalogProps) {
   const [category, setCategory] = useState<ServiceCategorySlug | "all">("all");
 
   const filtered =
     category === "all"
-      ? SERVICES
-      : SERVICES.filter((service) => service.category === category);
+      ? services
+      : services.filter((service) => service.category === category);
 
   return (
     <div className="space-y-12">
@@ -51,7 +56,7 @@ export function ServicesCatalog() {
       <motion.div layout className="grid gap-6 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {filtered.map((service) => {
-            const matchingBarbers = BARBERS.filter((b) =>
+            const matchingBarbers = barbers.filter((b) =>
               b.servicesPricing.some((p) => p.serviceSlug === service.slug),
             );
             return (

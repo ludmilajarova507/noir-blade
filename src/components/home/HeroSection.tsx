@@ -7,28 +7,31 @@ import { ArrowRight, Clock, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 import { ObsidianShaderCanvas } from "@/components/three/ObsidianShaderCanvas";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import {
-  BARBERS,
-  SERVICES,
-  SHOP_INFO,
-  getNearestSlotLabel,
-} from "@/lib/mock-data";
+import type { BarberProfile, ServiceItem } from "@/lib/types";
+import { SHOP_INFO } from "@/lib/mock-data";
 import { formatDuration, formatPrice } from "@/lib/utils";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  services: ServiceItem[];
+  barbers: Array<BarberProfile & { nearestSlot: string }>;
+}
+
+export function HeroSection({ services, barbers }: HeroSectionProps) {
   const router = useRouter();
-  const [selectedService, setSelectedService] = useState(SERVICES[0].slug);
+  const [selectedService, setSelectedService] = useState(services[0]?.slug ?? "");
   const [selectedBarber, setSelectedBarber] = useState<string>("any");
 
   const activeService = useMemo(
-    () => SERVICES.find((s) => s.slug === selectedService) ?? SERVICES[0],
-    [selectedService],
+    () => services.find((s) => s.slug === selectedService) ?? services[0],
+    [selectedService, services],
   );
 
   const previewSlot = useMemo(() => {
-    const slug = selectedBarber === "any" ? BARBERS[0].slug : selectedBarber;
-    return getNearestSlotLabel(slug);
-  }, [selectedBarber]);
+    if (selectedBarber === "any") {
+      return barbers[0]?.nearestSlot ?? "Уточнить окно";
+    }
+    return barbers.find((b) => b.slug === selectedBarber)?.nearestSlot ?? "Уточнить окно";
+  }, [selectedBarber, barbers]);
 
   const handleQuickBook = (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,7 +139,7 @@ export function HeroSection() {
                 onChange={(e) => setSelectedService(e.target.value)}
                 className="w-full appearance-none border border-white/12 bg-black/55 px-3.5 py-3 text-sm text-[#EDE6D6] outline-none transition-colors focus:border-[#C9A46B]"
               >
-                {SERVICES.map((srv) => (
+                {services.map((srv) => (
                   <option key={srv.slug} value={srv.slug} className="bg-[#0B0A09] text-[#EDE6D6]">
                     {srv.name} — {formatPrice(srv.priceRub)} ({formatDuration(srv.durationMinutes)})
                   </option>
@@ -156,7 +159,7 @@ export function HeroSection() {
                 <option value="any" className="bg-[#0B0A09] text-[#EDE6D6]">
                   Любой свободный мастер
                 </option>
-                {BARBERS.map((barber) => (
+                {barbers.map((barber) => (
                   <option key={barber.slug} value={barber.slug} className="bg-[#0B0A09] text-[#EDE6D6]">
                     {barber.name} · {barber.grade}
                   </option>
@@ -177,10 +180,14 @@ export function HeroSection() {
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8E867B]">
             <span>
-              {activeService.categoryLabel} · {formatDuration(activeService.durationMinutes)} ·{" "}
-              <strong className="font-mono font-normal text-[#EDE6D6]">
-                {formatPrice(activeService.priceRub)}
-              </strong>
+              {activeService ? (
+                <>
+                  {activeService.categoryLabel} · {formatDuration(activeService.durationMinutes)} ·{" "}
+                  <strong className="font-mono font-normal text-[#EDE6D6]">
+                    {formatPrice(activeService.priceRub)}
+                  </strong>
+                </>
+              ) : null}
             </span>
             <Link
               href="/barbers"

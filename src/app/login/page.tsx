@@ -1,12 +1,18 @@
-import { ModulePlaceholder } from "@/components/ui/ModulePlaceholder";
+import { redirect } from "next/navigation";
+import { getServerSession } from "@/lib/auth";
+import { LoginForm } from "@/components/auth/LoginForm";
 
-export default function LoginPage() {
+export const dynamic = "force-dynamic";
+
+export default async function LoginPage() {
+  const session = await getServerSession();
+  if (session) {
+    redirect(session.role === "ADMIN" ? "/admin" : "/barber");
+  }
+
   return (
-    <ModulePlaceholder
-      badge="■ АВТОРИЗАЦИЯ"
-      title="Вход для команды"
-      description="Единый вход по логину и паролю (JWT в httpOnly cookie, RBAC для ролей ADMIN и BARBER) будет подключён на Шаге 3 вместе с Neon PostgreSQL и Prisma ORM."
-      stepLabel="Шаг 3"
-    />
+    <div className="flex min-h-screen items-center justify-center bg-[#050505] px-5 pb-20 pt-28 text-[#EDE6D6]">
+      <LoginForm />
+    </div>
   );
 }

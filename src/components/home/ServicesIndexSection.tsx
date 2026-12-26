@@ -4,13 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { SERVICES } from "@/lib/mock-data";
+import type { ServiceItem } from "@/lib/types";
 import { cn, formatDuration, formatPrice } from "@/lib/utils";
 
-export function ServicesIndexSection() {
-  const featured = SERVICES.filter((s) => s.featured);
+interface ServicesIndexSectionProps {
+  services: ServiceItem[];
+}
+
+export function ServicesIndexSection({ services }: ServicesIndexSectionProps) {
+  const featured = services.filter((s) => s.featured);
+  const list = featured.length > 0 ? featured : services.slice(0, 6);
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = featured[activeIndex] ?? featured[0];
+  const current = list[activeIndex] ?? list[0];
+  if (!current) return null;
 
   return (
     <section
@@ -33,7 +39,7 @@ export function ServicesIndexSection() {
             href="/services"
             className="group inline-flex w-fit items-center gap-2 border border-white/15 px-5 py-2.5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#EDE6D6] transition-colors hover:border-[#C9A46B] hover:text-[#C9A46B]"
           >
-            Все 10 услуг
+            Все {services.length} услуг
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
@@ -42,7 +48,7 @@ export function ServicesIndexSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
             <div className="border-t border-white/10">
-              {featured.map((service, idx) => {
+              {list.map((service, idx) => {
                 const active = idx === activeIndex;
                 return (
                   <button

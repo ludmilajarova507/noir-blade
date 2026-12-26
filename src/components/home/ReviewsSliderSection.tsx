@@ -4,14 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { REVIEWS } from "@/lib/mock-data";
+import type { ReviewItem } from "@/lib/types";
 
-export function ReviewsSliderSection() {
+interface ReviewsSliderSectionProps {
+  reviews: ReviewItem[];
+}
+
+export function ReviewsSliderSection({ reviews }: ReviewsSliderSectionProps) {
   const [index, setIndex] = useState(0);
-  const current = REVIEWS[index];
+  if (reviews.length === 0) return null;
+  const current = reviews[index % reviews.length];
 
-  const prev = () => setIndex((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
-  const next = () => setIndex((i) => (i + 1) % REVIEWS.length);
+  const prev = () => setIndex((i) => (i - 1 + reviews.length) % reviews.length);
+  const next = () => setIndex((i) => (i + 1) % reviews.length);
 
   return (
     <section
@@ -31,7 +36,7 @@ export function ReviewsSliderSection() {
 
           <div className="flex items-center gap-3">
             <span className="hidden font-mono text-xs tracking-[0.2em] text-[#8E867B] sm:inline">
-              {String(index + 1).padStart(2, "0")} / {String(REVIEWS.length).padStart(2, "0")}
+              {String((index % reviews.length) + 1).padStart(2, "0")} / {String(reviews.length).padStart(2, "0")}
             </span>
             <button
               type="button"

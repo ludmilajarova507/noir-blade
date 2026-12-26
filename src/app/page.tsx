@@ -5,16 +5,29 @@ import { BarbersShowcaseSection } from "@/components/home/BarbersShowcaseSection
 import { CraftManifestoSection } from "@/components/home/CraftManifestoSection";
 import { ReviewsSliderSection } from "@/components/home/ReviewsSliderSection";
 import { LocationSection } from "@/components/home/LocationSection";
+import {
+  getPublicBarbers,
+  getPublicReviews,
+  getPublicServices,
+} from "@/lib/public-queries";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [services, barbers, reviews] = await Promise.all([
+    getPublicServices(),
+    getPublicBarbers(),
+    getPublicReviews(),
+  ]);
+
   return (
     <>
-      <HeroSection />
+      <HeroSection services={services} barbers={barbers} />
       <MarqueeTicker />
-      <ServicesIndexSection />
-      <BarbersShowcaseSection />
+      <ServicesIndexSection services={services} />
+      <BarbersShowcaseSection barbers={barbers} />
       <CraftManifestoSection />
-      <ReviewsSliderSection />
+      <ReviewsSliderSection reviews={reviews} />
       <LocationSection />
     </>
   );
