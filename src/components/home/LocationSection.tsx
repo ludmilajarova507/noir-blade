@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin, Phone, Send } from "lucide-react";
+import { TashkentMap } from "@/components/home/TashkentMap";
 import { SHOP_INFO } from "@/lib/mock-data";
 
 export function LocationSection() {
@@ -66,49 +67,31 @@ export function LocationSection() {
             </div>
           </div>
 
-          {/* Stylized dark architectural map card */}
+          {/* Real interactive dark-styled Leaflet map of Tashkent */}
           <div className="lg:col-span-7">
-            <div className="reticle-frame relative flex h-full min-h-[380px] flex-col justify-between overflow-hidden border border-white/12 bg-[#0D0B09] p-6 sm:p-8">
+            <div className="reticle-frame relative flex h-full min-h-[460px] flex-col justify-between overflow-hidden border border-white/12 bg-[#0D0B09]">
               <span className="reticle-corner reticle-tl" />
               <span className="reticle-corner reticle-tr" />
               <span className="reticle-corner reticle-bl" />
               <span className="reticle-corner reticle-br" />
 
-              {/* Architectural grid background */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-30"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to right, rgba(237,230,214,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(237,230,214,0.12) 1px, transparent 1px)",
-                  backgroundSize: "52px 52px",
-                }}
-              />
-              {/* Subtle street vector lines */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 800 480"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
-                fill="none"
-              >
-                <path d="M-20 340 L260 220 L540 280 L820 120" stroke="#C9A46B" strokeOpacity="0.45" strokeWidth="2" />
-                <path d="M120 -20 L260 220 L380 500" stroke="#EDE6D6" strokeOpacity="0.2" strokeWidth="1.5" />
-                <path d="M440 -20 L540 280 L610 500" stroke="#EDE6D6" strokeOpacity="0.16" strokeWidth="1" />
-                <circle cx="400" cy="248" r="78" stroke="#C9A46B" strokeOpacity="0.2" strokeDasharray="4 6" />
-                <circle cx="400" cy="248" r="34" stroke="#C9A46B" strokeOpacity="0.45" />
-                <circle cx="400" cy="248" r="6" fill="#C9A46B" />
-              </svg>
+              {/* Real map canvas */}
+              <div className="absolute inset-0">
+                <TashkentMap />
+              </div>
 
-              <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-[#EDE6D6]/70">
-                <span className="border border-white/15 bg-black/60 px-3 py-1 backdrop-blur-md">
+              {/* Top telemetry badges */}
+              <div className="pointer-events-none relative z-10 flex items-center justify-between p-4 font-mono text-[10px] tracking-[0.2em] uppercase text-[#EDE6D6]/80 sm:p-6">
+                <span className="border border-white/15 bg-black/70 px-3 py-1 backdrop-blur-md">
                   {SHOP_INFO.coordinates}
                 </span>
-                <span className="border border-[#C9A46B]/30 bg-black/60 px-3 py-1 text-[#C9A46B] backdrop-blur-md">
+                <span className="border border-[#C9A46B]/35 bg-black/70 px-3 py-1 text-[#C9A46B] backdrop-blur-md">
                   Мирабад · Центр
                 </span>
               </div>
 
-              <div className="relative z-10 mt-auto flex flex-col justify-between gap-4 border border-white/12 bg-black/75 p-5 backdrop-blur-xl sm:flex-row sm:items-center">
+              {/* Bottom action card */}
+              <div className="relative z-10 m-4 mt-auto flex flex-col justify-between gap-4 border border-white/15 bg-black/80 p-5 backdrop-blur-xl sm:m-6 sm:flex-row sm:items-center">
                 <div>
                   <p className="font-serif text-2xl font-light text-[#EDE6D6]">
                     NOIR &amp; BLADE · Главный вход

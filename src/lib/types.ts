@@ -97,6 +97,8 @@ export interface ShopInfo {
   telegramUsername: string;
   telegramUrl: string;
   coordinates: string;
+  lat: number;
+  lng: number;
   yandexMapsUrl: string;
   twoGisUrl: string;
 }

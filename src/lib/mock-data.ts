@@ -20,7 +20,9 @@ export const SHOP_INFO: ShopInfo = {
   email: "atelier@noirblade.uz",
   telegramUsername: process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "noir_blade_bot",
   telegramUrl: `https://t.me/${process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "noir_blade_bot"}`,
-  coordinates: "41.3046° N, 69.2797° E",
+  coordinates: "41.3014° N, 69.2760° E",
+  lat: 41.30137,
+  lng: 69.276018,
   yandexMapsUrl: "https://yandex.uz/maps/?text=Ташкент,+улица+Тараса+Шевченко,+24",
   twoGisUrl: "https://2gis.uz/tashkent/search/Тараса%20Шевченко%2024",
 };
