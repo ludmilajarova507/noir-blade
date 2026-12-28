@@ -4,6 +4,10 @@ import { BookingSource, BookingStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "./prisma";
 import { getBarberDayAvailability } from "./slots-db";
+import {
+  sendBookingCreatedNotifications,
+  sendBookingRescheduledNotifications,
+} from "./telegram-notifications";
 import { shopDateTimeToUtc, normalizePhone } from "./time";
 import type { SlotOption } from "./types";
 
@@ -206,6 +210,10 @@ export async function createBooking(
 
   const botUsername = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "noir_blade_bot";
 
+  void sendBookingCreatedNotifications(booking.id).catch((e) =>
+    console.error("TG created notify error:", e),
+  );
+
   return {
     id: booking.id,
     token: booking.token,
@@ -269,7 +277,7 @@ export async function rescheduleBooking(
   }
 
   try {
-    return await prisma.booking.update({
+    const updated = await prisma.booking.update({
       where: { id: bookingId },
       data: {
         barberId: targetBarberId,
@@ -279,6 +287,10 @@ export async function rescheduleBooking(
       },
       include: { client: true, barber: true, service: true },
     });
+    void sendBookingRescheduledNotifications(updated.id).catch((e) =>
+      console.error("TG reschedule notify error:", e),
+    );
+    return updated;
   } catch (err) {
     if (isPgExclusionConflict(err)) {
       const freshDay = await getBarberDayAvailability(

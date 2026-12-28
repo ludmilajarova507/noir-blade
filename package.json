@@ -12,7 +12,8 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "test:booking": "tsx --conditions=react-server scripts/test-booking-concurrency.ts"
+    "test:booking": "tsx --conditions=react-server scripts/test-booking-concurrency.ts",
+    "test:telegram": "tsx --conditions=react-server scripts/test-telegram.ts"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
@@ -21,6 +22,7 @@
     "@prisma/client": "^6.16.2",
     "bcryptjs": "^3.0.2",
     "clsx": "^2.1.1",
+    "grammy": "^1.35.0",
     "gsap": "^3.13.0",
     "jose": "^6.0.11",
     "leaflet": "^1.9.4",

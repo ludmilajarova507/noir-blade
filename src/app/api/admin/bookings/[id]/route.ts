@@ -8,6 +8,10 @@ import {
   rescheduleBooking,
 } from "@/lib/booking-service";
 import { prisma } from "@/lib/prisma";
+import {
+  sendBookingCancelledNotifications,
+  sendReviewRequest,
+} from "@/lib/telegram-notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -59,6 +63,16 @@ export async function PATCH(
         service: { select: { id: true, name: true, slug: true } },
       },
     });
+
+    if (d.status === BookingStatus.CANCELLED) {
+      void sendBookingCancelledNotifications(booking.id).catch((e) =>
+        console.error("TG cancel notify error:", e),
+      );
+    } else if (d.status === BookingStatus.COMPLETED) {
+      void sendReviewRequest(booking.id).catch((e) =>
+        console.error("TG review notify error:", e),
+      );
+    }
 
     return NextResponse.json({ booking });
   } catch (err) {

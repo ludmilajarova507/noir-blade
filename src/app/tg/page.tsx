@@ -1,12 +1,18 @@
-import { ModulePlaceholder } from "@/components/ui/ModulePlaceholder";
+import { Suspense } from "react";
+import { MiniAppShell } from "@/components/tg/MiniAppShell";
+
+export const dynamic = "force-dynamic";
 
 export default function TelegramMiniAppPage() {
   return (
-    <ModulePlaceholder
-      badge="■ TELEGRAM MINI APP"
-      title="Мини-приложение NOIR & BLADE"
-      description="Мобильный интерфейс с темой Telegram (WebApp.themeParams), валидацией initData (HMAC-SHA256), записью, переносом и отменой подключится на Шаге 6 вместе с единым ботом grammY."
-      stepLabel="Шаг 6"
-    />
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-[#050505] font-mono text-xs uppercase text-[#8E867B]">
+          Загрузка Mini App...
+        </div>
+      }
+    >
+      <MiniAppShell />
+    </Suspense>
   );
 }

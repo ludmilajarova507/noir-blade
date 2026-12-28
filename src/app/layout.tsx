@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ConditionalChrome } from "@/components/layout/ConditionalChrome";
 
 export const metadata: Metadata = {
   title: "NOIR & BLADE — Премиальный барбершоп-ателье в Ташкенте",
@@ -17,9 +16,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className="dark">
       <body className="min-h-screen bg-[#050505] text-[#EDE6D6] antialiased selection:bg-[#C9A46B] selection:text-[#050505]">
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        <ConditionalChrome>{children}</ConditionalChrome>
       </body>
     </html>
   );

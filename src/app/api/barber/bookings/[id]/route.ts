@@ -3,6 +3,7 @@ import { BookingStatus } from "@prisma/client";
 import { z } from "zod";
 import { requireBarberApi } from "@/lib/barber-auth";
 import { prisma } from "@/lib/prisma";
+import { sendReviewRequest } from "@/lib/telegram-notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -41,6 +42,12 @@ export async function PATCH(
     where: { id },
     data: { status: parsed.data.status },
   });
+
+  if (parsed.data.status === BookingStatus.COMPLETED) {
+    void sendReviewRequest(booking.id).catch((e) =>
+      console.error("TG barber review notify error:", e),
+    );
+  }
 
   return NextResponse.json({ booking });
 }
